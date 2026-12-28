@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <title>Candid</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="brand" href="#playground"><strong>Candid</strong><span>Language IDE</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#playground" data-view-link="playground">Playground</a>
+        <a href="#documentation" data-view-link="documentation">Documentation</a>
+        <a href="#changelogs" data-view-link="changelogs">Changelogs</a>
+        <a href="#updates" data-view-link="updates">Updates</a>
+      </nav>
+    </div>
+    <button id="run" class="run-button" type="button">▶ Run</button>
+    <div class="shortcut">Ctrl / ⌘ + Enter</div>
+  </header>
+
+  <main>
+    <section id="playground" class="view" aria-labelledby="playground-heading">
+      <div class="intro">
+        <div><h1 id="playground-heading"></h1><p></p></div>
+        <button id="example" class="text-button" type="button">Reset example</button>
+      </div>
+      <div class="workspace">
+        <section class="panel editor-panel" aria-labelledby="code-heading">
+          <div class="panel-heading"><div><span class="panel-dot"></span><h2 id="code-heading">Code</h2></div><span>Candid</span></div>
+          <div class="editor-wrap">
+            <div id="line-numbers" class="line-numbers" aria-hidden="true">1</div>
+            <textarea id="code" aria-label="Code editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea>
+            <div id="suggestions" class="suggestions" aria-label="Keyword suggestions" hidden></div>
+          </div>
+        </section>
+        <section class="panel output-panel" aria-labelledby="output-heading">
+          <div class="panel-heading"><div><span class="output-dot"></span><h2 id="output-heading">Output</h2></div><button id="clear" class="text-button" type="button">Clear</button></div>
+          <pre id="output" aria-live="polite">Your output will appear here.</pre>
+          <details class="problems-panel" open>
+            <summary>Problems (<span id="problems-count">0</span>)</summary>
+            <ul id="problems-list" aria-live="polite"></ul>
+          </details>
+          <div class="panel-footer"><span id="status">Ready to run</span></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="documentation" class="view" aria-labelledby="docs-heading" hidden>
+      <div class="intro"><div><h1 id="docs-heading">Documentation</h1><p>Learn everything the language and editor can do.</p></div></div>
+      <div class="browser-layout">
+        <aside class="browser-sidebar" aria-label="Documentation topics"><p class="sidebar-label">TOPICS</p><nav id="docs-list" class="browser-list" aria-label="Documentation topics"></nav></aside>
+        <article id="docs-detail" class="browser-detail" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <section id="changelogs" class="view" aria-labelledby="changelogs-heading" hidden>
+      <div class="intro"><div><h1 id="changelogs-heading">Changelogs</h1><p>Version history and release notes for Candid.</p></div></div>
+      <div class="browser-layout">
+        <aside class="browser-sidebar" aria-label="Changelog versions"><p class="sidebar-label">VERSIONS</p><nav id="changelogs-list" class="browser-list" aria-label="Changelog versions"></nav></aside>
+        <article id="changelog-detail" class="browser-detail" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <section id="updates" class="view" aria-labelledby="updates-heading" hidden>
+      <div class="intro"><div><h1 id="updates-heading">Updates</h1><p>News and changes to the playground.</p></div></div>
+      <div class="browser-layout">
+        <aside class="browser-sidebar" aria-label="Updates"><p class="sidebar-label">POSTS</p><nav id="posts-list" class="browser-list" aria-label="Update posts"></nav></aside>
+        <article id="post-detail" class="browser-detail" aria-live="polite"></article>
+      </div>
+    </section>
+  </main>
+
+  <script src="src/changelogs/v1-1-0.js"></script>
+  <script src="src/posts/ast-engine-update.js"></script>
+  <script src="src/docs/basics.js"></script>
+  <script src="src/docs/reference.js"></script>
+  <script src="src/docs/conditions.js"></script>
+  <script src="src/docs/logic.js"></script>
+  <script src="src/docs/conversion.js"></script>
+  <script src="src/docs/keywords.js"></script>
+  <script src="src/docs/text-functions.js"></script>
+  <script src="src/docs/math-functions.js"></script>
+  <script src="src/changelogs/v1-0-0.js"></script>
+  <script src="src/posts/language-expansion.js"></script>
+  <script src="src/posts/welcome.js"></script>
+  <script src="src/posts/contact.js"></script>
+  <script src="src/ui/sanitizer.js"></script>
+  <script src="src/ui/problems-panel.js"></script>
+  <script src="src/language/keywords.js"></script>
+  <script src="src/language/tokenizer.js"></script>
+  <script src="src/language/functions/text.js"></script>
+  <script src="src/language/functions/math.js"></script>
+  <script src="src/language/builtins.js"></script>
+  <script src="src/compiler/errors.js"></script>
+  <script src="src/compiler/lexer.js"></script>
+  <script src="compiler/parser.js"></script>
+  <script src="runtime/interpreter.js"></script>
+  <script src="script.js"></script>
+  <script src="src/editor/lines.js"></script>
+  <script src="src/editor/suggestions.js"></script>
+  <script src="src/editor/keyboard.js"></script>
+  <script src="src/views.js"></script>
+  <script src="src/editor/themes.js"></script>
+</body>
+</html>
